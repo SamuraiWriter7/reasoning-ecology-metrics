@@ -1,0 +1,20 @@
+{
+  "reasoning_id": "RT-UNK-001",
+  "taxonomy_version": "0.1.0",
+  "classification": {
+    "status": "unclassified",
+    "primary_taxon": null,
+    "secondary_taxa": [],
+    "candidate_taxa": []
+  },
+  "logic": [],
+  "strategy": [],
+  "life_form": [],
+  "environment": {
+    "resource_budget": "unknown",
+    "human_governance": "unknown"
+  },
+  "lineage": [],
+  "state": "terminated",
+  "evidence": []
+}
