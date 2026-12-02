@@ -1,0 +1,62 @@
+{
+  "reasoning_id": "RT-HYB-001",
+  "taxonomy_version": "0.1.0",
+  "classification": {
+    "status": "classified",
+    "primary_taxon": "REG-01",
+    "secondary_taxa": [
+      "CON-02",
+      "CON-03",
+      "CON-01"
+    ],
+    "candidate_taxa": []
+  },
+  "logic": [
+    "deductive",
+    "analogical"
+  ],
+  "strategy": [
+    "boundary_first",
+    "iterative"
+  ],
+  "life_form": [
+    "arboreal",
+    "mycelial",
+    "modular"
+  ],
+  "environment": {
+    "resource_budget": "bounded",
+    "human_governance": "required"
+  },
+  "lineage": [
+    "RT-EXP-001",
+    "RT-REG-001"
+  ],
+  "state": "terminated",
+  "evidence": [
+    {
+      "type": "output",
+      "description": "Defined resource constraints, operational permissions, and permitted integration boundaries before constructing a unified architecture."
+    },
+    {
+      "type": "artifact",
+      "description": "Established explicit interfaces between independent reasoning protocols while preserving their functional independence."
+    },
+    {
+      "type": "artifact",
+      "description": "Documented the origins, dependencies, and derivation relationships of the reused reasoning structures."
+    },
+    {
+      "type": "artifact",
+      "description": "Constructed a layered architectural model representing the integrated reasoning environment."
+    },
+    {
+      "type": "observation",
+      "description": "Mapped structural relationships across independent knowledge domains and iteratively refined the architecture within documented constraints."
+    },
+    {
+      "type": "validation",
+      "description": "Verified that the proposed architecture preserved the predefined operational boundaries and did not expand execution authority."
+    }
+  ]
+}
