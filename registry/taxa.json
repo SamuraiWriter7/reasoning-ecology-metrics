@@ -1,0 +1,233 @@
+{
+  "taxonomy_version": "0.1.0",
+  "kingdoms": [
+    {
+      "kingdom_id": "EXP",
+      "name": "Exploria",
+      "description": "Reasoning activities associated with discovering information, patterns, relationships, and alternative possibilities."
+    },
+    {
+      "kingdom_id": "CON",
+      "name": "Constructia",
+      "description": "Reasoning activities associated with forming, organizing, and connecting knowledge structures."
+    },
+    {
+      "kingdom_id": "EVA",
+      "name": "Evaluata",
+      "description": "Reasoning activities associated with assessing validity, suitability, utility, performance, and risk."
+    },
+    {
+      "kingdom_id": "REG",
+      "name": "Regulata",
+      "description": "Reasoning activities associated with managing boundaries, priorities, resources, and continuation."
+    },
+    {
+      "kingdom_id": "EVO",
+      "name": "Evolutia",
+      "description": "Reasoning activities associated with modifying existing knowledge, strategies, and reasoning structures."
+    }
+  ],
+  "taxa": [
+    {
+      "taxon_id": "EXP-01",
+      "kingdom_id": "EXP",
+      "name": "Observation",
+      "definition": "Reasoning activity that identifies observable information, patterns, relationships, or phenomena.",
+      "indicators": [
+        "Pattern identification",
+        "Anomaly discovery",
+        "Information extraction",
+        "Identification of previously unnoticed relationships"
+      ],
+      "boundary": "Simple data storage or transmission without observable identification or interpretation is insufficient evidence of Observation."
+    },
+    {
+      "taxon_id": "EXP-02",
+      "kingdom_id": "EXP",
+      "name": "Analogia",
+      "definition": "Reasoning activity that transfers or compares structural relationships between distinct domains or contexts to generate understanding or hypotheses.",
+      "indicators": [
+        "Cross-domain mapping",
+        "Structural correspondence",
+        "Analogical hypothesis generation",
+        "Transfer of explanatory patterns"
+      ],
+      "boundary": "Superficial similarity without identifiable structural correspondence is insufficient. Connecting independent structures into a shared framework may additionally support Integration."
+    },
+    {
+      "taxon_id": "EXP-03",
+      "kingdom_id": "EXP",
+      "name": "Divergence",
+      "definition": "Reasoning activity that expands the available set of hypotheses, alternatives, or solution paths.",
+      "indicators": [
+        "Generation of alternative hypotheses",
+        "Expansion of candidate solutions",
+        "Exploration of multiple possibilities",
+        "Creation of alternative problem formulations"
+      ],
+      "boundary": "Repeated generation of substantially equivalent outputs is insufficient. Modification of an identifiable existing structure may additionally support Mutation."
+    },
+    {
+      "taxon_id": "CON-01",
+      "kingdom_id": "CON",
+      "name": "Modeling",
+      "definition": "Reasoning activity that represents information, relationships, or phenomena through an organized conceptual, mathematical, computational, or architectural structure.",
+      "indicators": [
+        "Conceptual model construction",
+        "Mathematical formulation",
+        "System architecture design",
+        "Structural abstraction"
+      ],
+      "boundary": "Simple repetition or restatement without identifiable structural representation is insufficient evidence of Modeling."
+    },
+    {
+      "taxon_id": "CON-02",
+      "kingdom_id": "CON",
+      "name": "Integration",
+      "definition": "Reasoning activity that establishes meaningful connections between previously distinct knowledge structures, concepts, or functional components.",
+      "indicators": [
+        "Cross-domain synthesis",
+        "Conceptual unification",
+        "Interface definition",
+        "Integration of independent structures",
+        "Construction of shared frameworks"
+      ],
+      "boundary": "A collection of unrelated references is insufficient. An identifiable relationship or connecting structure must be supported by the available evidence."
+    },
+    {
+      "taxon_id": "CON-03",
+      "kingdom_id": "CON",
+      "name": "Lineage",
+      "definition": "Reasoning activity that identifies, reconstructs, or organizes origins, dependencies, derivations, and inheritance relationships.",
+      "indicators": [
+        "Origin identification",
+        "Dependency reconstruction",
+        "Derivation analysis",
+        "Genealogical mapping",
+        "Provenance organization"
+      ],
+      "boundary": "Simple citation without analysis of origin, derivation, dependency, or inheritance relationships is insufficient evidence of Lineage."
+    },
+    {
+      "taxon_id": "EVA-01",
+      "kingdom_id": "EVA",
+      "name": "Comparison",
+      "definition": "Reasoning activity that evaluates similarities, differences, advantages, or disadvantages between two or more alternatives using identifiable criteria.",
+      "indicators": [
+        "Alternative comparison",
+        "Trade-off analysis",
+        "Criterion-based assessment",
+        "Comparative verification"
+      ],
+      "boundary": "Enumeration of alternatives without identifiable comparative criteria is insufficient evidence of Comparison."
+    },
+    {
+      "taxon_id": "EVA-02",
+      "kingdom_id": "EVA",
+      "name": "Optimization",
+      "definition": "Reasoning activity that evaluates alternatives or adjustments with respect to an identifiable objective and applicable constraints.",
+      "indicators": [
+        "Objective-based improvement",
+        "Resource efficiency analysis",
+        "Parameter selection",
+        "Constraint-aware solution comparison"
+      ],
+      "boundary": "A claim of improvement without an identifiable objective or assessment basis is insufficient. Classification does not establish that a global optimum has been reached."
+    },
+    {
+      "taxon_id": "EVA-03",
+      "kingdom_id": "EVA",
+      "name": "Risk",
+      "definition": "Reasoning activity that identifies or evaluates potential failures, uncertainties, vulnerabilities, hazards, or adverse consequences.",
+      "indicators": [
+        "Failure analysis",
+        "Risk identification",
+        "Counterexample evaluation",
+        "Vulnerability assessment",
+        "Consequence analysis"
+      ],
+      "boundary": "Risk identification does not automatically constitute boundary management. Establishing or examining permitted operational limits may additionally support Boundary."
+    },
+    {
+      "taxon_id": "REG-01",
+      "kingdom_id": "REG",
+      "name": "Boundary",
+      "definition": "Reasoning activity that identifies, establishes, maintains, or evaluates permitted limits on reasoning or execution.",
+      "indicators": [
+        "Constraint definition",
+        "Exploration boundary identification",
+        "Permission analysis",
+        "Scope restriction",
+        "Boundary violation detection"
+      ],
+      "boundary": "Mentioning a constraint without examining or applying its operational significance is insufficient. Classification does not itself enforce the identified boundary."
+    },
+    {
+      "taxon_id": "REG-02",
+      "kingdom_id": "REG",
+      "name": "Termination",
+      "definition": "Reasoning activity that determines whether a reasoning process should stop, pause, or return control to an authorized actor.",
+      "indicators": [
+        "Completion condition evaluation",
+        "Resource exhaustion assessment",
+        "Stop-condition identification",
+        "Detection of unnecessary continuation",
+        "Decision to suspend further reasoning"
+      ],
+      "boundary": "An activity ending without observable termination assessment is insufficient evidence. The operational state terminated alone does not establish membership."
+    },
+    {
+      "taxon_id": "REG-03",
+      "kingdom_id": "REG",
+      "name": "Priority",
+      "definition": "Reasoning activity that determines the relative importance, ordering, or allocation of attention and resources among reasoning objectives.",
+      "indicators": [
+        "Task prioritization",
+        "Attention allocation",
+        "Reasoning budget planning",
+        "Exploration scheduling",
+        "Resource distribution decisions"
+      ],
+      "boundary": "Listing tasks without establishing an order, relative importance, or resource allocation relationship is insufficient evidence of Priority."
+    },
+    {
+      "taxon_id": "EVO-01",
+      "kingdom_id": "EVO",
+      "name": "Learning",
+      "definition": "Reasoning activity that updates an identifiable knowledge or reasoning structure based on experience, evidence, or feedback.",
+      "indicators": [
+        "Evidence-based revision",
+        "Correction of previous assumptions",
+        "Updating documented knowledge",
+        "Modification based on verification results"
+      ],
+      "boundary": "Receiving new information without an identifiable update is insufficient. Classification does not imply modification of internal model parameters."
+    },
+    {
+      "taxon_id": "EVO-02",
+      "kingdom_id": "EVO",
+      "name": "Mutation",
+      "definition": "Reasoning activity that introduces an identifiable structural variation into an existing reasoning framework, model, or knowledge structure.",
+      "indicators": [
+        "Introduction of new structural components",
+        "Modification of existing relationships",
+        "Alternative architectural forms",
+        "Creation of identifiable structural variants"
+      ],
+      "boundary": "A newly generated idea without an identifiable relationship to an existing structure is insufficient. Mutation is a structural metaphor and does not imply biological mutation."
+    },
+    {
+      "taxon_id": "EVO-03",
+      "kingdom_id": "EVO",
+      "name": "Adaptation",
+      "definition": "Reasoning activity that modifies an identifiable structure or strategy in response to a change in environmental conditions or requirements.",
+      "indicators": [
+        "Strategy modification after environmental change",
+        "Structural adjustment to new constraints",
+        "Context-dependent reconfiguration",
+        "Revision following changed requirements"
+      ],
+      "boundary": "A structural change without an identifiable environmental trigger is insufficient. Classification does not establish that the resulting structure is objectively superior."
+    }
+  ]
+}
