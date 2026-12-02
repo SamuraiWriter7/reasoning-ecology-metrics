@@ -1,0 +1,37 @@
+{
+  "reasoning_id": "RT-EXP-001",
+  "taxonomy_version": "0.1.0",
+  "classification": {
+    "status": "classified",
+    "primary_taxon": "EXP-03",
+    "secondary_taxa": [],
+    "candidate_taxa": []
+  },
+  "logic": [],
+  "strategy": [
+    "branching"
+  ],
+  "life_form": [
+    "ephemeral"
+  ],
+  "environment": {
+    "resource_budget": "unknown",
+    "human_governance": "required"
+  },
+  "lineage": [],
+  "state": "terminated",
+  "evidence": [
+    {
+      "type": "output",
+      "description": "Generated five distinct candidate approaches in response to a single research question."
+    },
+    {
+      "type": "artifact",
+      "description": "Organized the candidate approaches into separate exploratory branches without selecting a final solution."
+    },
+    {
+      "type": "observation",
+      "description": "Expanded the available solution space through the generation of distinct alternatives."
+    }
+  ]
+}
