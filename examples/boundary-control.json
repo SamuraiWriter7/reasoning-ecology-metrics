@@ -1,0 +1,37 @@
+{
+  "reasoning_id": "RT-REG-001",
+  "taxonomy_version": "0.1.0",
+  "classification": {
+    "status": "classified",
+    "primary_taxon": "REG-01",
+    "secondary_taxa": [],
+    "candidate_taxa": []
+  },
+  "logic": [
+    "deductive"
+  ],
+  "strategy": [
+    "boundary_first"
+  ],
+  "life_form": [],
+  "environment": {
+    "resource_budget": "bounded",
+    "human_governance": "required"
+  },
+  "lineage": [],
+  "state": "terminated",
+  "evidence": [
+    {
+      "type": "output",
+      "description": "Defined explicit resource limits, permission boundaries, and permitted exploration conditions before reasoning began."
+    },
+    {
+      "type": "artifact",
+      "description": "Produced a boundary specification distinguishing permitted and prohibited reasoning operations."
+    },
+    {
+      "type": "validation",
+      "description": "Applied the documented constraints to a proposed operation and identified it as outside the permitted scope."
+    }
+  ]
+}
