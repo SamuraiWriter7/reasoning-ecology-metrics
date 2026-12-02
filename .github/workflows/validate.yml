@@ -1,0 +1,47 @@
+name: Validate Reasoning Taxonomy
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate RTP v0.1.0
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check Python version
+        run: python --version
+
+      - name: Check Python syntax
+        run: python -m py_compile scripts/validate.py
+
+      - name: Validate JSON Schema syntax
+        run: python -m json.tool schemas/reasoning-taxon.schema.json > /dev/null
+
+      - name: Validate taxon registry JSON syntax
+        run: python -m json.tool registry/taxa.json > /dev/null
+
+      - name: Run RTP validator and self-tests
+        run: python scripts/validate.py
+
+      - name: Validation completed
+        run: |
+          echo "Reasoning Taxonomy Protocol v0.1.0"
+          echo "Registry validation: PASS"
+          echo "Record validation: PASS"
+          echo "Internal self-tests: PASS"
+          echo "RTP structural validation completed successfully."
