@@ -1,0 +1,346 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reasoning Taxonomy Record",
+  "description": "Machine-readable classification record for Reasoning Taxonomy Protocol (RTP) v0.1.0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reasoning_id",
+    "taxonomy_version",
+    "classification",
+    "logic",
+    "strategy",
+    "life_form",
+    "environment",
+    "lineage",
+    "state",
+    "evidence"
+  ],
+  "properties": {
+    "reasoning_id": {
+      "$ref": "#/$defs/nonEmptyString",
+      "description": "Stable identifier of the observed reasoning activity."
+    },
+    "taxonomy_version": {
+      "type": "string",
+      "const": "0.1.0",
+      "description": "Applicable Reasoning Taxonomy Protocol version."
+    },
+    "classification": {
+      "$ref": "#/$defs/classification"
+    },
+    "logic": {
+      "type": "array",
+      "description": "Recorded logical methods. An empty array means no method has been recorded.",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "deductive",
+          "inductive",
+          "abductive",
+          "analogical"
+        ]
+      }
+    },
+    "strategy": {
+      "type": "array",
+      "description": "Observable organization of reasoning operations.",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "sequential",
+          "parallel",
+          "iterative",
+          "branching",
+          "boundary_first"
+        ]
+      }
+    },
+    "life_form": {
+      "type": "array",
+      "description": "Experimental structural persistence and reuse patterns.",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "ephemeral",
+          "arboreal",
+          "mycelial",
+          "modular",
+          "dormant"
+        ]
+      }
+    },
+    "environment": {
+      "$ref": "#/$defs/environment"
+    },
+    "lineage": {
+      "type": "array",
+      "description": "Identifiers of related predecessor reasoning records or structures.",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "state": {
+      "type": "string",
+      "description": "Operational state of the recorded reasoning activity.",
+      "enum": [
+        "active",
+        "dormant",
+        "suspended",
+        "terminated"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "description": "Externally observable evidence supporting the classification.",
+      "items": {
+        "$ref": "#/$defs/evidenceEntry"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "classification"
+        ],
+        "properties": {
+          "classification": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "const": "classified"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "classification"
+        ],
+        "properties": {
+          "classification": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "const": "ambiguous"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "taxonId": {
+      "type": "string",
+      "description": "Taxon identifier format. Registry membership requires semantic validation.",
+      "pattern": "^(EXP|CON|EVA|REG|EVO)-[0-9]{2}$",
+      "minLength": 6,
+      "maxLength": 6
+    },
+    "taxonArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/taxonId"
+      }
+    },
+    "classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "primary_taxon",
+        "secondary_taxa",
+        "candidate_taxa"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "classified",
+            "ambiguous",
+            "unclassified"
+          ]
+        },
+        "primary_taxon": {
+          "description": "Principal confirmed functional classification.",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/taxonId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "secondary_taxa": {
+          "$ref": "#/$defs/taxonArray",
+          "description": "Additional confirmed functional classifications."
+        },
+        "candidate_taxa": {
+          "$ref": "#/$defs/taxonArray",
+          "description": "Unresolved provisional classification alternatives."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "classified"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "primary_taxon": {
+                "$ref": "#/$defs/taxonId"
+              },
+              "candidate_taxa": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "ambiguous"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "primary_taxon": {
+                "type": "null"
+              },
+              "secondary_taxa": {
+                "maxItems": 0
+              },
+              "candidate_taxa": {
+                "minItems": 2
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unclassified"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "primary_taxon": {
+                "type": "null"
+              },
+              "secondary_taxa": {
+                "maxItems": 0
+              },
+              "candidate_taxa": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resource_budget",
+        "human_governance"
+      ],
+      "properties": {
+        "resource_budget": {
+          "type": "string",
+          "description": "Documented application-level reasoning resource conditions.",
+          "enum": [
+            "bounded",
+            "unbounded",
+            "unknown"
+          ]
+        },
+        "human_governance": {
+          "type": "string",
+          "description": "Documented human authorization or oversight requirements.",
+          "enum": [
+            "required",
+            "optional",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "evidenceEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "description"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "observation",
+            "output",
+            "artifact",
+            "execution_log",
+            "validation",
+            "state_transition"
+          ]
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "Description of externally observable evidence."
+        }
+      }
+    }
+  }
+}
